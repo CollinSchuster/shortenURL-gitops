@@ -4,9 +4,11 @@ Shows a bad release reaching prod and undoing itself. It changes prod in this re
 
 ## Before you start
 
+Run every command from the root of this repo. Use three terminals, because `make argocd` and `make dashboard` keep running until you press Ctrl-C.
+
 1. Run `make status`. Every app should say `Synced` and `Healthy`.
-2. In one terminal, run `make argocd` and sign in. In another, run `make dashboard`.
-3. Run `make load ENV=prod`. A release is judged on real traffic, so without this it pauses. The traffic lasts 5 minutes, so start the demo soon after.
+2. In the first terminal, run `make argocd` and sign in. In the second, run `make dashboard`.
+3. In the third, run `make load ENV=prod`. A release is judged on real traffic, so without this it pauses. The traffic lasts 5 minutes, so start the demo soon after.
 
 ## The demo
 
