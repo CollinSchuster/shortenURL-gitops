@@ -5,7 +5,7 @@ metadata: { name: root, namespace: argocd }
 spec:
   project: bootstrap
   source:
-    repoURL: https://github.com/CollinSchuster/testCase-gitops.git
+    repoURL: https://github.com/CollinSchuster/shortenURL-gitops.git
     targetRevision: main
     path: argocd/apps
   destination: { server: https://kubernetes.default.svc, namespace: argocd }

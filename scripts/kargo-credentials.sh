@@ -3,11 +3,11 @@
 # and stores it only in the local cluster. Run it again to replace the token.
 #
 # Make the token at https://github.com/settings/personal-access-tokens/new
-#   Repository access:  only testCase-gitops
+#   Repository access:  only shortenURL-gitops
 #   Permissions:        Contents, read and write. Nothing else.
 #   Expiration:         90 days or less
 set -euo pipefail
-repo=CollinSchuster/testCase-gitops
+repo=CollinSchuster/shortenURL-gitops
 k() { kubectl --context kind-gitops -n shortener "$@"; }
 
 read -rsp "GitHub token (nothing will show as you paste): " token

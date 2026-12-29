@@ -6,7 +6,7 @@ spec:
   interval: 5m # the shortest Kargo allows by default
   subscriptions:
     - image:
-        repoURL: ghcr.io/collinschuster/testcase-app
+        repoURL: ghcr.io/collinschuster/shortenurl-app
         imageSelectionStrategy: NewestBuild
         allowTagsRegexes: ["^[0-9a-f]{40}$"]
         discoveryLimit: 5

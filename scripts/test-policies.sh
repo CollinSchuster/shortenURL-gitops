@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 # Offer the cluster good and bad pods and check which it accepts. Nothing is created (dry run).
 set -uo pipefail
-good=ghcr.io/collinschuster/testcase-app:85d10853a113f8955ca77627566903c5a2a9b238
+good=ghcr.io/collinschuster/shortenurl-app:85d10853a113f8955ca77627566903c5a2a9b238
 redis=redis:8-alpine@sha256:7c001f908c1ff6b7cb87fabf75dce17abea4de0f4a4a1e26d94a43a7c2a4ddb2
 failed=0
 
@@ -26,8 +26,8 @@ YAML
 
 try accepted "signed image"                  "$good" 32Mi false
 try accepted "Redis pinned by digest"        "$redis" 32Mi false
-try refused  "our image, tag latest"         ghcr.io/collinschuster/testcase-app:latest 32Mi false
-try refused  "our image, no such version"    ghcr.io/collinschuster/testcase-app:0000000 32Mi false
+try refused  "our image, tag latest"         ghcr.io/collinschuster/shortenurl-app:latest 32Mi false
+try refused  "our image, no such version"    ghcr.io/collinschuster/shortenurl-app:0000000 32Mi false
 try refused  "outside image, not pinned"     nginx:1.29 32Mi false
 try refused  "no memory limit"               "$good" "" false
 try refused  "may gain extra privileges"     "$good" 32Mi true

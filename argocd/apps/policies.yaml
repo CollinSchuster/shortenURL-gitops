@@ -4,7 +4,7 @@ metadata: { name: policies, namespace: argocd }
 spec:
   project: policies
   source:
-    repoURL: https://github.com/CollinSchuster/testCase-gitops.git
+    repoURL: https://github.com/CollinSchuster/shortenURL-gitops.git
     targetRevision: main
     path: policies/rules
   destination: { server: https://kubernetes.default.svc }

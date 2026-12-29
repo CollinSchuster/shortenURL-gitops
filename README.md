@@ -1,12 +1,12 @@
-# testCase-gitops
+# shortenURL-gitops
 
 A complete GitOps delivery pipeline that runs on one laptop at no cost. Code goes in at one end. Out of the other come signed, tested releases that are undone automatically when they misbehave.
 
-This repo says what runs where. The app, a small URL shortener, is in [testCase-app](https://github.com/CollinSchuster/testCase-app).
+This repo says what runs where. The app, a small URL shortener, is in [shortenURL-app](https://github.com/CollinSchuster/shortenURL-app).
 
 ```mermaid
 flowchart LR
-  dev([Developer]) -->|push| app[testCase-app]
+  dev([Developer]) -->|push| app[shortenURL-app]
   app --> ci[GitHub Actions<br/>test, scan, sign]
   ci -->|signed image| ghcr[(GHCR)]
   subgraph cluster [Local Kubernetes cluster]
@@ -18,7 +18,7 @@ flowchart LR
     envs[dev, staging, prod]
   end
   ghcr -.->|new image| kargo
-  kargo -->|commits the tag| gitops[testCase-gitops]
+  kargo -->|commits the tag| gitops[shortenURL-gitops]
   gitops -.->|pulls| argo
   argo --> kyverno --> envs
   envs --> prom --> rollouts

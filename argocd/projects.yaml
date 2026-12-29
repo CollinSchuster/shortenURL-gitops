@@ -4,7 +4,7 @@ kind: AppProject
 metadata: { name: shortener, namespace: argocd }
 spec:
   description: The URL shortener in dev, staging and prod
-  sourceRepos: [https://github.com/CollinSchuster/testCase-gitops.git]
+  sourceRepos: [https://github.com/CollinSchuster/shortenURL-gitops.git]
   destinations:
     - { server: https://kubernetes.default.svc, namespace: dev }
     - { server: https://kubernetes.default.svc, namespace: staging }
@@ -25,7 +25,7 @@ kind: AppProject
 metadata: { name: bootstrap, namespace: argocd }
 spec:
   description: Lets the root application create the others, and nothing else
-  sourceRepos: [https://github.com/CollinSchuster/testCase-gitops.git]
+  sourceRepos: [https://github.com/CollinSchuster/shortenURL-gitops.git]
   destinations:
     - { server: https://kubernetes.default.svc, namespace: argocd }
   clusterResourceWhitelist: []
@@ -37,7 +37,7 @@ kind: AppProject
 metadata: { name: policies, namespace: argocd }
 spec:
   description: The cluster-wide rules for pods and images
-  sourceRepos: [https://github.com/CollinSchuster/testCase-gitops.git]
+  sourceRepos: [https://github.com/CollinSchuster/shortenURL-gitops.git]
   destinations:
     - { server: https://kubernetes.default.svc, namespace: "*" }
   clusterResourceWhitelist:
@@ -50,7 +50,7 @@ kind: AppProject
 metadata: { name: promotion, namespace: argocd }
 spec:
   description: Kargo's stages and checks
-  sourceRepos: [https://github.com/CollinSchuster/testCase-gitops.git]
+  sourceRepos: [https://github.com/CollinSchuster/shortenURL-gitops.git]
   destinations:
     - { server: https://kubernetes.default.svc, namespace: shortener }
   clusterResourceWhitelist:

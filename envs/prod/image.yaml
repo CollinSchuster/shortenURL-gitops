@@ -1,3 +1,4 @@
 # Changed by promotion only. Do not edit by hand.
 image:
+  repository: ghcr.io/collinschuster/testcase-app
   tag: 85d10853a113f8955ca77627566903c5a2a9b238

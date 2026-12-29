@@ -4,18 +4,19 @@ kind: PromotionTask
 metadata: { name: promote, namespace: shortener }
 spec:
   vars:
-    - { name: repo, value: https://github.com/CollinSchuster/testCase-gitops.git }
-    - { name: image, value: ghcr.io/collinschuster/testcase-app }
+    - { name: repo, value: https://github.com/CollinSchuster/shortenURL-gitops.git }
+    - { name: image, value: ghcr.io/collinschuster/shortenurl-app }
   steps:
     - uses: git-clone
       config:
         repoURL: ${{ vars.repo }}
-        author: { name: Kargo, email: kargo@testcase.invalid }
+        author: { name: Kargo, email: kargo@shortenurl.invalid }
         checkout: [{ branch: main, path: ./repo }]
     - uses: yaml-update
       config:
         path: ./repo/envs/${{ ctx.stage }}/image.yaml
         updates:
+          - { key: image.repository, value: "${{ vars.image }}" }
           - { key: image.tag, value: "${{ imageFrom(vars.image).Tag }}" }
     - uses: git-commit
       as: commit

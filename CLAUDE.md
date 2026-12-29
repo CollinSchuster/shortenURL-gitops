@@ -1,4 +1,4 @@
-# testCase-gitops
+# shortenURL-gitops
 
 Portfolio project: a GitOps pipeline on a local Kubernetes cluster, plus chaos experiments. Explain each new tool briefly and add it to `docs/GLOSSARY.md`.
 

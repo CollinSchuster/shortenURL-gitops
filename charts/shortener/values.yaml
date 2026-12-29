@@ -1,6 +1,6 @@
 # Defaults for every environment. envs/<name>/values.yaml overrides them.
 image:
-  repository: ghcr.io/collinschuster/testcase-app
+  repository: ghcr.io/collinschuster/shortenurl-app
   tag: "" # required: a commit SHA, set in envs/<name>/image.yaml
 
 replicas: 1 # ignored when autoscaling is on

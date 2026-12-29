@@ -4,7 +4,7 @@ metadata: { name: promotion, namespace: argocd }
 spec:
   project: promotion
   source:
-    repoURL: https://github.com/CollinSchuster/testCase-gitops.git
+    repoURL: https://github.com/CollinSchuster/shortenURL-gitops.git
     targetRevision: main
     path: kargo/config
   destination: { server: https://kubernetes.default.svc, namespace: shortener }
