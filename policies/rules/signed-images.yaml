@@ -27,10 +27,16 @@ spec:
           identities:
             - issuer: https://token.actions.githubusercontent.com
               subject: https://github.com/CollinSchuster/shortenURL-app/.github/workflows/ci.yaml@refs/heads/main
-            # The repo's name before 2026-12-28. Remove once prod has left the old image.
+        ctlog: { url: https://rekor.sigstore.dev }
+    # The repo's name before 2026-12-28. Remove once prod has left the old image.
+    # Kyverno allows one identity per attestor, so this needs its own.
+    - name: formerci
+      cosign:
+        keyless:
+          identities:
             - issuer: https://token.actions.githubusercontent.com
               subject: https://github.com/CollinSchuster/testCase-app/.github/workflows/ci.yaml@refs/heads/main
         ctlog: { url: https://rekor.sigstore.dev }
   validations:
-    - expression: images.containers.all(image, verifyImageSignatures(image, [attestors.ci]) > 0)
+    - expression: images.containers.all(image, verifyImageSignatures(image, [attestors.ci, attestors.formerci]) > 0)
       message: This image was not signed by the shortenURL-app CI workflow on main.
