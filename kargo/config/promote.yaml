@@ -28,3 +28,9 @@ spec:
       config:
         apps:
           - name: shortener-${{ ctx.stage }}
+    # argocd-update returns once the change is applied. Wait for the new copies to be running too,
+    # or the smoke test could pass against the old version.
+    - uses: argocd-wait
+      config:
+        apps:
+          - name: shortener-${{ ctx.stage }}
