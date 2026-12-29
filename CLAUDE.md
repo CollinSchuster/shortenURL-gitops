@@ -23,8 +23,8 @@ Versions of things installed in the cluster are pinned in `scripts/`.
 | 0. Setup | Done |
 | 1. App and CI | Done. CI publishes a signed image to GHCR on every push to `main` |
 | 2. Cluster, Helm, Argo CD | Done |
-| 3. Kargo promotion | Installed and finding images. Waiting for a GitHub token: `scripts/kargo-credentials.sh`. Then promote the newest image and check the smoke tests |
+| 3. Kargo promotion | Done for dev and staging, which promote by themselves. Prod is promoted only when the owner approves, and needs `make load ENV=prod` running |
 | 4. Kyverno policies | Done. `make policytest` proves them |
 | 5. Observability, SLOs, canaries | Done |
 | 6. Chaos game days | Done. First run: `docs/gamedays/2026-12-25.md` |
-| 7. README, demo, resume bullets | README done. Demo script and bullets to do |
+| 7. README, demo, resume bullets | Done. Demo: `docs/DEMO.md`. Resume bullets are kept outside the repo |

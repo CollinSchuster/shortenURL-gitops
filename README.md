@@ -44,18 +44,19 @@ Details are in the [game day report](docs/gamedays/2026-12-25.md) and the [postm
 ## How it stays safe
 
 - **Only our own builds run.** Images are signed by the CI workflow's identity, and the cluster refuses any other image that is not pinned.
+- **Every version is tested where it runs.** Kargo waits until all the new copies are up, uses the app for 30 seconds, and only then lets the version move on.
 - **A bad release stops itself.** A new prod version gets part of the traffic and is judged against the [reliability target](docs/SLO.md).
 - **Least access everywhere.** Argo CD can only create the kinds of things the chart uses. The app can only reach its own Redis. Chaos experiments can only touch staging.
 - **Nothing is exposed.** Every service is internal to the cluster and opened with a port-forward.
 
-The reasons behind the design are in [docs/adr](docs/adr).
+The reasons behind the design are in [docs/adr](docs/adr). To see it all working, follow the [three-minute demo](docs/DEMO.md).
 
 ## Known limits
 
 - One node and one Redis per environment, so either is a single point of failure.
 - The first canary step is about half of the traffic, because prod has few copies.
 - Alerts are visible in Prometheus but are not sent to anyone.
-- Kargo is installed and finds new images, but promotes only once it has been given a GitHub token.
+- Kargo commits with a personal GitHub token that expires, limited to this repo. A team would use a GitHub App instead.
 
 ## Quickstart
 
@@ -80,7 +81,7 @@ kubectl --context kind-gitops -n prod port-forward svc/shortener 8080:80
 
 Argo CD deploys whatever is on `main`, checking every minute. To change an environment, change its files in `envs/` and push. A change made directly in the cluster is undone.
 
-To let Kargo promote, run `scripts/kargo-credentials.sh` once. Until then, `make promote` does it by hand.
+Kargo promotes a new image to dev, tests it, and then does the same in staging. Prod waits for a person. It needs a GitHub token, saved once with `scripts/kargo-credentials.sh`. Without one, `make promote` does the job by hand.
 
 To sign in to Argo CD, run `make argocd` and use the name `admin`. This copies the password without showing it (macOS):
 
