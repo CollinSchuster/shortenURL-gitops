@@ -16,7 +16,6 @@ spec:
       config:
         path: ./repo/envs/${{ ctx.stage }}/image.yaml
         updates:
-          - { key: image.repository, value: "${{ vars.image }}" }
           - { key: image.tag, value: "${{ imageFrom(vars.image).Tag }}" }
     - uses: git-commit
       as: commit

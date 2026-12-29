@@ -1,4 +1,3 @@
 # Changed by promotion only. Do not edit by hand.
 image:
-  repository: ghcr.io/collinschuster/shortenurl-app
   tag: 1d7a0cd18ca9672593a9515429fe7e9292639d56
