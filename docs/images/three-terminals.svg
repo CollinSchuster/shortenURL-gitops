@@ -1,0 +1,46 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 690" width="1200" height="690" role="img" aria-label="Three terminal windows. Window 1 runs make dashboard, window 2 runs make argocd, and window 3 runs the other commands.">
+<style>.m{font:17px Menlo,Consolas,"DejaVu Sans Mono",monospace}.t{font:600 16px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#e5e7eb}.n{font:700 18px -apple-system,"Segoe UI",Helvetica,Arial,sans-serif;fill:#111827}</style>
+<rect x="10" y="10" width="580" height="215" rx="12" fill="#1e1e2e" stroke="#6b7280"/>
+<path d="M10 48v-26a12 12 0 0 1 12-12h556a12 12 0 0 1 12 12v26z" fill="#3b3b4f"/>
+<circle cx="32" cy="29" r="7" fill="#ff5f57"/>
+<circle cx="54" cy="29" r="7" fill="#febc2e"/>
+<circle cx="76" cy="29" r="7" fill="#28c840"/>
+<text x="300.0" y="35" text-anchor="middle" class="t">Window 1: dashboard (leave running)</text>
+<circle cx="40" cy="78" r="15" fill="#fbbf24"/><text x="40" y="84" text-anchor="middle" class="n">1</text>
+<text x="68" y="84" class="m" xml:space="preserve"><tspan fill="#7dd3fc">shortenURL-gitops %</tspan><tspan fill="#ffffff" font-weight="700"> make dashboard</tspan></text>
+<text x="68" y="111" class="m" fill="#cbd5e1" xml:space="preserve">Forwarding from 127.0.0.1:3000 -&gt; 3000</text>
+<text x="68" y="138" class="m" fill="#cbd5e1" xml:space="preserve">Forwarding from [::1]:3000 -&gt; 3000</text>
+<text x="68" y="179" class="m" fill="#cbd5e1" xml:space="preserve">→ open http://localhost:3000</text>
+<rect x="610" y="10" width="580" height="215" rx="12" fill="#1e1e2e" stroke="#6b7280"/>
+<path d="M610 48v-26a12 12 0 0 1 12-12h556a12 12 0 0 1 12 12v26z" fill="#3b3b4f"/>
+<circle cx="632" cy="29" r="7" fill="#ff5f57"/>
+<circle cx="654" cy="29" r="7" fill="#febc2e"/>
+<circle cx="676" cy="29" r="7" fill="#28c840"/>
+<text x="900.0" y="35" text-anchor="middle" class="t">Window 2: Argo CD (leave running)</text>
+<circle cx="640" cy="78" r="15" fill="#fbbf24"/><text x="640" y="84" text-anchor="middle" class="n">2</text>
+<text x="668" y="84" class="m" xml:space="preserve"><tspan fill="#7dd3fc">shortenURL-gitops %</tspan><tspan fill="#ffffff" font-weight="700"> make argocd</tspan></text>
+<text x="668" y="111" class="m" fill="#cbd5e1" xml:space="preserve">Forwarding from 127.0.0.1:8081 -&gt; 8080</text>
+<text x="668" y="138" class="m" fill="#cbd5e1" xml:space="preserve">Forwarding from [::1]:8081 -&gt; 8080</text>
+<text x="668" y="179" class="m" fill="#cbd5e1" xml:space="preserve">→ open https://localhost:8081</text>
+<rect x="10" y="245" width="1180" height="435" rx="12" fill="#1e1e2e" stroke="#6b7280"/>
+<path d="M10 283v-26a12 12 0 0 1 12-12h1156a12 12 0 0 1 12 12v26z" fill="#3b3b4f"/>
+<circle cx="32" cy="264" r="7" fill="#ff5f57"/>
+<circle cx="54" cy="264" r="7" fill="#febc2e"/>
+<circle cx="76" cy="264" r="7" fill="#28c840"/>
+<text x="600.0" y="270" text-anchor="middle" class="t">Window 3: everything else</text>
+<circle cx="40" cy="313" r="15" fill="#fbbf24"/><text x="40" y="319" text-anchor="middle" class="n">3</text>
+<text x="68" y="319" class="m" xml:space="preserve"><tspan fill="#7dd3fc">shortenURL-gitops %</tspan><tspan fill="#ffffff" font-weight="700"> kubectl --context kind-gitops -n argocd get secret \</tspan></text>
+<text x="68" y="346" class="m" fill="#ffffff" font-weight="700" xml:space="preserve">  argocd-initial-admin-secret -o jsonpath='{.data.password}' | base64 -d | pbcopy</text>
+<circle cx="40" cy="381" r="15" fill="#fbbf24"/><text x="40" y="387" text-anchor="middle" class="n">4</text>
+<text x="68" y="387" class="m" xml:space="preserve"><tspan fill="#7dd3fc">shortenURL-gitops %</tspan><tspan fill="#ffffff" font-weight="700"> make status</tspan></text>
+<text x="68" y="414" class="m" fill="#cbd5e1" xml:space="preserve">APP                 SYNC     HEALTH    COMMIT</text>
+<text x="68" y="441" class="m" fill="#cbd5e1" xml:space="preserve">policies            Synced   Healthy   5875d3c…</text>
+<text x="68" y="468" class="m" fill="#cbd5e1" xml:space="preserve">promotion           Synced   Healthy   5875d3c…</text>
+<text x="68" y="495" class="m" fill="#cbd5e1" xml:space="preserve">root                Synced   Healthy   5875d3c…</text>
+<text x="68" y="522" class="m" fill="#cbd5e1" xml:space="preserve">shortener-dev       Synced   Healthy   5875d3c…</text>
+<text x="68" y="549" class="m" fill="#cbd5e1" xml:space="preserve">shortener-prod      Synced   Healthy   5875d3c…</text>
+<text x="68" y="576" class="m" fill="#cbd5e1" xml:space="preserve">shortener-staging   Synced   Healthy   5875d3c…</text>
+<circle cx="40" cy="611" r="15" fill="#fbbf24"/><text x="40" y="617" text-anchor="middle" class="n">5</text>
+<text x="68" y="617" class="m" xml:space="preserve"><tspan fill="#7dd3fc">shortenURL-gitops %</tspan><tspan fill="#ffffff" font-weight="700"> make load ENV=prod</tspan></text>
+<text x="68" y="644" class="m" fill="#cbd5e1" xml:space="preserve">Sending 20 requests a second to prod for 5m</text>
+</svg>
